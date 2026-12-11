@@ -15,6 +15,13 @@ def _validate_ibi_channel(subj_id, ch_key, ibis, peaks_raw, exclude_subs):
         exclude_subs.setdefault(subj_id, []).append(reason)
 
     if peaks_raw is not None:
+        neg_mask_peaks = peaks_raw < 0
+        if neg_mask_peaks.any():
+            reason = f"negative peaks values in {ch_key}"
+            print(f"  WARNING: Subject '{subj_id}', channel '{ch_key}' — "
+                f"{neg_mask_peaks.sum()} negative peaks value(s) found: {peaks_raw[neg_mask_peaks]}")
+            exclude_subs.setdefault(subj_id, []).append(reason)
+
         computed = np.diff(np.array(peaks_raw, dtype=int))
         if len(computed) != len(ibis):
             reason = f"length mismatch ibi vs peaks in {ch_key}"
@@ -81,7 +88,7 @@ def extract_ibis_channels(data: dict,
                 continue
 
             ibis = np.atleast_1d(np.array(raw, dtype=int))
-            peaks_raw = ch_data.get('peaks', None)
+            peaks_raw = np.atleast_1d(ch_data.get('peaks', None))
 
             _validate_ibi_channel(subj_id, ch_key, ibis, peaks_raw, exclude_subs)
             ch_dict[ch_key] = {'data': ibis}

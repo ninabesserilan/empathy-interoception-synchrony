@@ -1,10 +1,10 @@
 Config_03_json_empathy_9 = { 
 
-'folder_path': '/Users/nina/Desktop/University of Vienna/PhD projects/Interoception and physiological synchrony/Empathy data/03_ibi_after_manual_coding_should_be_json/From Moritz/empathy_9mo', 
+'folder_path': '/Users/nina/Desktop/University of Vienna/PhD projects/infant interoception/Empathy data/03_ibi_after_manual_coding_should_be_json/From Moritz/empathy_9mo', 
  
- 'save_path': '/Users/nina/Desktop/University of Vienna/PhD projects/python code/Empathy-interoception-synchrony/Files data',
+ 'save_path': '/Users/nina/Desktop/University of Vienna/PhD projects/infant interoception/code/python code/empathy-interoception-synchrony/Files data',
 
- 'json_save_path':'/Users/nina/Desktop/University of Vienna/PhD projects/Interoception and physiological synchrony/Empathy data',
+ 'json_save_path':'/Users/nina/Desktop/University of Vienna/PhD projects/infant interoception/Empathy data',
 
  'json_prefix': '03_json_after_manual_coding_9_month',
 
@@ -25,14 +25,13 @@ Config_03_json_empathy_9 = {
      'ch_2': ['ch3','_channel2']}
      }
 
-
 Config_03_json_empathy_18 = { 
 
-'folder_path': '/Users/nina/Desktop/University of Vienna/PhD projects/Interoception and physiological synchrony/Empathy data/03_ibi_after_manual_coding_should_be_json/dashboardInputData_emp18 - jason', 
+'folder_path': '/Users/nina/Desktop/University of Vienna/PhD projects/infant interoception/Empathy data/03_ibi_after_manual_coding_should_be_json/dashboardInputData_emp18 - jason', 
 
-'save_path': '/Users/nina/Desktop/University of Vienna/PhD projects/python code/Empathy-interoception-synchrony/Files data',
+'save_path': '/Users/nina/Desktop/University of Vienna/PhD projects/infant interoception/code/python code/empathy-interoception-synchrony/Files data',
  
-'json_save_path':'/Users/nina/Desktop/University of Vienna/PhD projects/Interoception and physiological synchrony/Empathy data',
+'json_save_path':'/Users/nina/Desktop/University of Vienna/PhD projects/infant interoception/Empathy data',
 
 'json_prefix': '03_json_after_manual_coding_18_month',
 

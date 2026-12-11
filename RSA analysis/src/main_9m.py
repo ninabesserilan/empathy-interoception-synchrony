@@ -16,8 +16,7 @@ import numpy as np
 
 
 
-dic_for_rsa_9m = Path('/Users/nina/Desktop/University of Vienna/PhD projects/python code/empathy-interoception-synchrony/Interpolate IBI data/after interpolation_9m.pkl')
-
+dic_for_rsa_9m = Path('/Users/nina/Desktop/University of Vienna/PhD projects/infant interoception/code/python code/empathy-interoception-synchrony/Interpolate IBI data/after interpolation_9m.pkl')
 
 
 parent_dir = Path(__file__).resolve().parent.parent
@@ -25,13 +24,24 @@ parent_dir = Path(__file__).resolve().parent.parent
 
 data_dict_9 = data_loader(dic_for_rsa_9m)
 
+require_partner= False
         
 valid_sample, excluded_subs = prepare_sample_for_analysis(data_dict_9,'9', min_session_length_sec= 60 , min_sdrr = 200, is_interpolation = True, missing_ibis_prop=0.20)
 
-rsa_dict, excluded_unmatched_subs = calculate_rsa(valid_sample, '9', require_partner= True, ibi_value_th = 70000)
+rsa_dict, excluded_unmatched_subs = calculate_rsa(valid_sample, '9', ibi_value_th = 70000, require_partner= require_partner)
 
 # ---- RSA pickle ----
-pickle_path = parent_dir / 'rsa_pickle_9m.pkl'
+
+if require_partner== True:
+        rsa_pickle_name = 'rsa_pickle_9m.pkl'
+        excluded_sub_name = "excluded_subs_9m.xlsx"
+else:
+        rsa_pickle_name = 'rsa_pickle_9m_umatched_subs.pkl'
+        excluded_sub_name = "excluded_subs_9m without unmatched partners.xlsx"
+
+
+
+pickle_path = parent_dir / rsa_pickle_name
 with open(pickle_path, "wb") as f:
     pickle.dump(rsa_dict, f)
 print(f"All data saved to {pickle_path}")
@@ -39,7 +49,7 @@ print(f"All data saved to {pickle_path}")
 # ---- Excluded subs Excel (single file, 6 sheets) ----
 excluded_dfs = excluded_subs_data(excluded_subs, excluded_unmatched_subs, data_dict_9)
 
-output_path = parent_dir / 'excluded_subs_9m.xlsx'
+output_path = parent_dir / excluded_sub_name
 with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
     for condition in ['chair', 'hammer', 'neutral']:
         for participant in ['infant', 'mom']:
@@ -47,3 +57,9 @@ with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
             excluded_dfs[participant][condition][condition].to_excel(writer, sheet_name=sheet_name, index=True)
 
 print(f"Saved {output_path}")
+
+
+common_keys_9m = rsa_dict['neutral']['neutral'].keys() & rsa_dict['hammer']['hammer'].keys() & rsa_dict['chair']['chair'].keys()
+
+print(f"Number of mutual keys: {len(common_keys_9m)}")
+print("Mutual keys:", sorted(common_keys_9m))

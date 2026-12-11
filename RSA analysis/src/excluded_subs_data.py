@@ -7,6 +7,9 @@ def excluded_subs_data(excluded_subs: dict, unmatched_subs: dict, data_dict: dic
     """
 
     def dict_to_df(sub_dict):
+        if not sub_dict:  # If empty dict
+            return pd.DataFrame(columns=['reason'])
+        
         num_subs = len(sub_dict)
         col_name = f"sub_id ({num_subs} subs)"
         rows = [{'sub_id': sub_id, "reason": reason} for sub_id, reason in sub_dict.items()]
@@ -35,6 +38,7 @@ def excluded_subs_data(excluded_subs: dict, unmatched_subs: dict, data_dict: dic
                     if sub_id not in combined:
                         combined[sub_id] = "Unmatched subject"
 
+                print(f"{participant} | {condition} | {task}: {len(combined)} excluded subs")  # DEBUG
                 merged[participant][condition][task] = dict_to_df(combined)
 
     return merged

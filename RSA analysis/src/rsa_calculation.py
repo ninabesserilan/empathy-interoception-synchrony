@@ -36,7 +36,7 @@ def calculate_rsa(valid_sample: dict, age: Literal['9', '18'], ibi_value_th: int
     if require_partner:
         sample_to_analysis, excluded_summary = exclude_unmatched_pairs(valid_sample, age)
     else:
-        sample_to_analysis = valid_sample
+        sample_to_analysis = construct_sample_no_pair_filter(valid_sample, age)
 
     rsa_dict = {}
 
@@ -112,3 +112,25 @@ def exclude_unmatched_pairs(valid_sample: dict, age: Literal['9', '18']):
                         slice_data[p].pop(sub, None)
 
     return sample_to_analysis, excluded_summary
+
+
+def construct_sample_no_pair_filter(valid_sample: dict, age):
+    sample_to_analysis = {}
+
+    for participant, part_data in valid_sample.items():
+        for condition, cond_data in part_data.items():
+
+            if age == '18':
+                slices = cond_data.items()
+            else:
+                slices = [(condition, cond_data[condition])]
+
+            for slice_key, sub_dict in slices:
+                if condition not in sample_to_analysis:
+                    sample_to_analysis[condition] = {}
+                if slice_key not in sample_to_analysis[condition]:
+                    sample_to_analysis[condition][slice_key] = {}
+
+                sample_to_analysis[condition][slice_key][participant] = sub_dict
+
+    return sample_to_analysis
